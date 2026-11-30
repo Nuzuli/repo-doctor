@@ -1,0 +1,30 @@
+# publish.yml untuk repo-doctor (paket PyPI: pyrepo-doctor)
+# Sesuai pendaftaran Pending publisher di PyPI (dicek dari screenshot Joni 2026-11-30):
+#   Project: pyrepo-doctor | Repository: Nuzuli/repo-doctor
+#   Workflow: publish.yml   | Environment: (Any) -> JANGAN pakai baris environment.
+# Cara pakai: upload file ini ke .github/workflows/ di repo repo-doctor,
+# lalu jalankan manual dari tab Actions (Run workflow) untuk menerbitkan v0.2.0,
+# atau buat GitHub release baru — keduanya memicu publish ke PyPI.
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build tool
+        run: pip install build
+      - name: Build package
+        run: python -m build
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
