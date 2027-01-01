@@ -32,13 +32,13 @@ repo-doctor . --min-score 70   # exit code 1 if the score is below 70
 That is repo-doctor checking its own repository in CI:
 
 ```
-repo-doctor 0.2.0
+repo-doctor 0.3.0
 Path:  /home/runner/work/repo-doctor/repo-doctor
 Score: 100/100 (A)
 
-[PASS] lockfile (12)
-[PASS] ci (12)
-[PASS] tests (13)
+[PASS] lockfile (11)
+[PASS] ci (11)
+[PASS] tests (11)
 [PASS] readme (8)
 [PASS] license (5)
 [PASS] lint_config (9)
@@ -49,6 +49,7 @@ Score: 100/100 (A)
 [PASS] ci_runs_lint (5)
 [PASS] contributing (3)
 [PASS] dependency_updates (5)
+[PASS] security_policy (4)
 [PASS] ci_runs_typecheck (3)
 ```
 
@@ -56,22 +57,23 @@ When something fails, it also prints a "To improve" list, highest impact first.
 
 ## What it checks
 
-14 checks, with weights that add up to exactly 100:
+15 checks, with weights that add up to exactly 100:
 
 | Check              | Weight | Passes when                                                                    |
 | ------------------ | ------ | ------------------------------------------------------------------------------ |
-| tests              | 13     | `tests/` contains `test_*.py` files                                            |
-| lockfile           | 12     | a lockfile such as `requirements-lock.txt`, `poetry.lock`, or `uv.lock` exists |
-| ci                 | 12     | `.github/workflows/` has a `.yml` or `.yaml` file                              |
+| tests              | 11     | `tests/` contains `test_*.py` files                                            |
+| lockfile           | 11     | a lockfile such as `requirements-lock.txt`, `poetry.lock`, or `uv.lock` exists |
+| ci                 | 11     | `.github/workflows/` has a `.yml` or `.yaml` file                              |
 | ci_runs_tests      | 10     | a workflow runs pytest or unittest                                             |
 | lint_config        | 9      | ruff or flake8 is configured                                                   |
 | readme             | 8      | the README has at least 15 non-empty lines                                     |
-| license            | 5      | a `LICENSE` file exists                                                        |
+| license            | 5      | a `LICENSE` file exists (LICENSE-MIT, LICENCE, COPYING, UNLICENSE also count)  |
 | type_config        | 5      | mypy or pyright is configured                                                  |
 | gitignore          | 5      | a `.gitignore` exists                                                          |
 | changelog          | 5      | a `CHANGELOG.md` exists                                                        |
 | ci_runs_lint       | 5      | a workflow runs ruff or flake8                                                 |
 | dependency_updates | 5      | dependabot or renovate is configured                                           |
+| security_policy    | 4      | a `SECURITY.md` exists (root, `.github/`, or `docs/`)                          |
 | contributing       | 3      | a `CONTRIBUTING.md` exists                                                     |
 | ci_runs_typecheck  | 3      | a workflow runs mypy or pyright                                                |
 
