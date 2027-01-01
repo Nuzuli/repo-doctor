@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.3.0] - 2027-01-01
+
+### Added
+- New check: `security_policy` (a SECURITY.md exists in the root, `.github/`, or `docs/`). The tool now has 15 checks.
+- The `license` check now also recognises LICENSE-MIT, LICENSE-APACHE, LICENCE variants, COPYING.md/.txt, and UNLICENSE.
+- `SECURITY.md` for this repository itself.
+
+### Changed
+- Check weights were rebalanced so the total is still exactly 100.
+
 ## [0.2.0] - 2026-11-14
 
 ### Added
