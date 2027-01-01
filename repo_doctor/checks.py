@@ -11,7 +11,27 @@ LOCKFILES = [
     "Pipfile.lock",
     "pdm.lock",
 ]
-LICENSE_FILES = ["LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING"]
+LICENSE_FILES = [
+    "LICENSE",
+    "LICENSE.md",
+    "LICENSE.txt",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "LICENCE",
+    "LICENCE.md",
+    "LICENCE.txt",
+    "COPYING",
+    "COPYING.md",
+    "COPYING.txt",
+    "UNLICENSE",
+]
+SECURITY_FILES = [
+    "SECURITY.md",
+    ".github/SECURITY.md",
+    "docs/SECURITY.md",
+    "SECURITY.txt",
+    ".github/SECURITY.txt",
+]
 CONTRIBUTING_FILES = ["CONTRIBUTING.md", ".github/CONTRIBUTING.md"]
 UPDATE_BOT_FILES = [
     ".github/dependabot.yml",
@@ -82,19 +102,19 @@ def run_checks(root: Path) -> list[CheckResult]:
         CheckResult(
             "lockfile",
             _any_exists(root, LOCKFILES),
-            12,
+            11,
             "Commit a lockfile (requirements-lock.txt, poetry.lock, or uv.lock) so installs are reproducible.",
         ),
         CheckResult(
             "ci",
             bool(_workflow_files(root)),
-            12,
+            11,
             "Add a workflow in .github/workflows/ so every push is checked automatically.",
         ),
         CheckResult(
             "tests",
             has_tests,
-            13,
+            11,
             "Add a tests/ folder with test_*.py files that check real behavior.",
         ),
         CheckResult(
@@ -156,6 +176,12 @@ def run_checks(root: Path) -> list[CheckResult]:
             _any_exists(root, UPDATE_BOT_FILES),
             5,
             "Enable automatic dependency updates with .github/dependabot.yml or renovate.json.",
+        ),
+        CheckResult(
+            "security_policy",
+            _any_exists(root, SECURITY_FILES),
+            4,
+            "Add a SECURITY.md that explains how to report a vulnerability privately.",
         ),
         CheckResult(
             "ci_runs_typecheck",
