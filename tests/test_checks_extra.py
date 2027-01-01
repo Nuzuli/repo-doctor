@@ -47,3 +47,29 @@ def test_workflow_with_mypy_counts_as_typecheck(tmp_path):
 def test_workflow_without_type_checker_does_not_count(tmp_path):
     _write(tmp_path / ".github" / "workflows" / "ci.yml", "steps:\n  - run: pytest\n")
     assert not _results(tmp_path)["ci_runs_typecheck"].passed
+
+
+def test_security_policy_in_root(tmp_path):
+    _write(tmp_path / "SECURITY.md", "# Security")
+    assert _results(tmp_path)["security_policy"].passed
+
+
+def test_security_policy_in_github_folder(tmp_path):
+    _write(tmp_path / ".github" / "SECURITY.md", "# Security")
+    assert _results(tmp_path)["security_policy"].passed
+
+
+def test_security_policy_in_docs_folder(tmp_path):
+    _write(tmp_path / "docs" / "SECURITY.md", "# Security")
+    assert _results(tmp_path)["security_policy"].passed
+
+
+def test_security_policy_missing_fails(tmp_path):
+    assert not _results(tmp_path)["security_policy"].passed
+
+
+def test_license_variants_count(tmp_path):
+    for name in ("LICENSE-MIT", "LICENCE.md", "COPYING.txt", "UNLICENSE"):
+        case = tmp_path / name.replace("/", "_")
+        _write(case / name, "MIT")
+        assert _results(case)["license"].passed, name
